@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mito de Apolo y Dafne - Cómic Digital</title>
+    <style>
+        :root {
+            --bg-color: #f4edd2;
+            --panel-bg: #ffffff;
+            --text-color: #111111;
+            --border-color: #000000;
+            --apollo-color: #ffd700;
+            --dafne-color: #98fb98;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .comic-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--border-color);
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        header {
+            background: #ff4500;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 4px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 0 var(--border-color);
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+
+        .comic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* Viñeta larga para la introducción y el final */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Fondos abstractos simulando el arte del cómic */
+        #p1 { background: linear-gradient(45deg, #ffe259, #ffa751); }
+        #p2 { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+        #p3 { background: linear-gradient(to right, #f12711, #f5af19); }
+        #p4 { background: linear-gradient(to bottom, #134e5e, #71b280); }
+        #p5 { background: linear-gradient(180deg, #ff4e50, #f9d423); }
+        #p6 { background: linear-gradient(45deg, #11998e, #38ef7d); }
+
+        .narrator {
+            background: #fffb00;
+            color: black;
+            border: 2px solid var(--border-color);
+            padding: 8px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            max-width: 80%;
+            align-self: flex-start;
+        }
+
+        .speech-bubble {
+            background: white;
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            max-width: 70%;
+            position: relative;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            margin: 10px 0;
+        }
+
+        /* Rabillo del bocadillo */
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            border-width: 12px 12px 0;
+            border-style: solid;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+        }
+        
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 18px;
+            border-width: 13px 13px 0;
+            border-style: solid;
+            border-color: var(--border-color) transparent;
+            display: block;
+            width: 0;
+        }
+
+        .bubble-right {
+            align-self: flex-end;
+        }
+        .bubble-right::after { left: auto; right: 20px; }
+        .bubble-right::before { left: auto; right: 18px; }
+
+        /* Efectos visuales de acción (Onomatopeyas) */
+        .onomatopoeia {
+            font-size: 2.2rem;
+            color: #ff0055;
+            text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 3px 3px 0 #000;
+            transform: rotate(-10deg);
+            text-align: center;
+            margin: auto;
+            text-transform: uppercase;
+        }
+
+        .character-art {
+            text-align: center;
+            font-size: 3.5rem;
+            margin: auto 0;
+            filter: drop-shadow(3px 3px 0px #000);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 15px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        /* Responsivo para móviles */
+        @media (max-width: 650px) {
+            .comic-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="comic-container">
+        <header>
+            <h1>Apolo & Dafne</h1>
+            <p>Una tragedia de orgullo, flechas y laureles</p>
+        </header>
+
+        <main class="comic-grid">
+            
+            <!-- VIÑETA 1 -->
+            <div class="panel full-width" id="p1">
+                <div class="narrator">Grecia Antigua. El dios Apolo, orgulloso tras matar a la serpiente Pitón, se burla del joven Eros (Cupido)...</div>
+                <div class="character-art">🏹 😎 👼</div>
+                <div class="speech-bubble">¡Tus flechas son juguetes, Eros! Deja las verdaderas armas a los guerreros como yo.</div>
+            </div>
+
+            <!-- VIÑETA 2 -->
+            <div class="panel" id="p2">
+                <div class="narrator">Eros, herido en su orgullo, prepara su venganza con dos flechas muy especiales...</div>
+                <div class="onomatopoeia">¡ZAS!</div>
+                <div class="speech-bubble bubble-right">¿Ah, sí? Mi flecha de oro te dará un amor ciego, y mi flecha de plomo provocará el rechazo absoluto.</div>
+            </div>
+
+            <!-- VIÑETA 3 -->
+            <div class="panel" id="p3">
+                <div class="narrator">Eros dispara. Oro para Apolo, plomo para la ninfa Dafne...</div>
+                <div class="character-art">💘 💥 🏹</div>
+                <div class="speech-bubble">¡Oh! ¡Qué criatura tan hermosa es esa ninfa! ¡Debo tenerla!</div>
+            </div>
+
+            <!-- VIÑETA 4 -->
+            <div class="panel" id="p4">
+                <div class="narrator">Apolo persigue desesperadamente a Dafne, pero ella huye aterrorizada.</div>
+                <div class="speech-bubble bubble-right" style="background-color: var(--dafne-color);">¡Déjame en paz! ¡Prefiero morir antes que ser tuya!</div>
+                <div class="onomatopoeia" style="font-size: 1.8rem;">¡CORRE!</div>
+                <div class="speech-bubble">¡Espera! ¡Soy un dios! ¡Te amo!</div>
+            </div>
+
+            <!-- VIÑETA 5 -->
+            <div class="panel" id="p5">
+                <div class="narrator">Sin fuerzas, Dafne llega al río de su padre, el dios Peneo, y le suplica ayuda...</div>
+                <div class="speech-bubble bubble-right" style="background-color: var(--dafne-color);">¡Padre, destruye mi belleza! ¡Cambia mi forma para salvarme!</div>
+                <div class="onomatopoeia">¡¡¡CRACK!!!</div>
+            </div>
+
+            <!-- VIÑETA 6 -->
+            <div class="panel full-width" id="p6">
+                <div class="narrator">El cuerpo de Dafne se endurece. Sus pies echan raíces y sus brazos se vuelven ramas. Se ha convertido en el primer árbol de Laurel.</div>
+                <div class="character-art">🌳 😭 💔</div>
+                <div class="speech-bubble">Ya que no puedes ser mi esposa, serás mi árbol sagrado. Mis coronas serán de laurel en tu honor.</div>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Fin del Mito • Diseñado con HTML y CSS Puro</p>
+        </footer>
+    </div>
+
+</body>
+</html>
